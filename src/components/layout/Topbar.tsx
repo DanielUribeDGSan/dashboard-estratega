@@ -48,7 +48,7 @@ export const Topbar: React.FC<TopbarProps> = ({ currentPath = '/', onMenuClick }
     window.location.assign(url.toString());
   };
   const selectedLabel = options.find((option) => option.value === period)?.label ?? 'Seleccionar periodo';
-  const pageName = currentPath === '/articles' ? 'articulos' : currentPath === '/sections' ? 'secciones' : currentPath === '/users' ? 'usuarios' : 'home';
+  const pageName = currentPath === '/articles' ? 'articulos' : currentPath === '/sections' ? 'secciones' : currentPath === '/users' ? 'usuarios' : currentPath === '/notifications' ? 'notificaciones' : 'home';
 
   const runDownload = async (type: 'pdf' | 'xlsx') => {
     setDownloadOpen(false);
@@ -71,7 +71,7 @@ export const Topbar: React.FC<TopbarProps> = ({ currentPath = '/', onMenuClick }
         <Button aria-label="Abrir menú" variant="ghost" size="icon" onClick={onMenuClick} className="shrink-0 cursor-pointer lg:hidden">
           <Menu className="size-5" />
         </Button>
-        {currentPath === '/' || currentPath === '/users' || currentPath === '/articles' || currentPath === '/sections' ? (
+        {currentPath === '/' || currentPath === '/users' || currentPath === '/articles' || currentPath === '/sections' || currentPath === '/notifications' ? (
           <Popover open={periodOpen} onOpenChange={setPeriodOpen}>
             <PopoverTrigger
               render={

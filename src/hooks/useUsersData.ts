@@ -178,7 +178,7 @@ export const useUsersData = () => {
               const notificationId = row.notification_id == null ? '' : String(row.notification_id);
               const key = detailId ? `detail:${detailId}` : `notification:${notificationId || row.id}`;
               const name = row.article_title || row.notification_title || row.title || articleTitles.get(detailId)
-                || (detailId ? `Artículo ${detailId}` : `Notificación ${notificationId || row.id}`);
+                || [row.section_name, row.category_name].filter(Boolean).join(' · ') || 'Notificación sin título';
               const article = notificationArticleMap.get(key) ?? { name, opens: 0, users: new Map(), notificationId, detailId };
               article.opens += 1;
               article.users.set(id, person);

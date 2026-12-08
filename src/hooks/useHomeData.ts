@@ -155,7 +155,7 @@ export const useHomeData = () => {
           const notificationId = row.notification_id == null ? '' : String(row.notification_id);
           const key = detailId ? `detail:${detailId}` : `notification:${notificationId || row.id}`;
           const title = row.article_title || row.notification_title || row.title || articleTitles.get(detailId)
-            || (detailId ? `Artículo ${detailId}` : `Notificación ${notificationId || row.id}`);
+            || [row.section_name, row.category_name].filter(Boolean).join(' · ') || 'Notificación sin título';
           const stat = notificationStats.get(key) ?? { title, opens: 0, users: new Map(), notificationId, detailId };
           stat.opens += 1;
           stat.users.set(id, person(row));

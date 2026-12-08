@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Users, BookOpen, LayoutGrid, HelpCircle, LogOut } from 'lucide-react';
+import { Home, Users, BookOpen, LayoutGrid, BellRing, HelpCircle, LogOut } from 'lucide-react';
 import { BbvaMark } from '../ui/BbvaMark';
 
 interface SidebarProps {
@@ -12,6 +12,7 @@ const navItems = [
   { icon: Users, label: 'Usuarios', path: '/users' },
   { icon: BookOpen, label: 'Artículos', path: '/articles' },
   { icon: LayoutGrid, label: 'Secciones', path: '/sections' },
+  { icon: BellRing, label: 'Notificaciones', path: '/notifications' },
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({ currentPath = '/', mobile = false }) => {

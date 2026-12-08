@@ -50,7 +50,7 @@ const SHEETS_BY_PAGE: Record<string, SheetDefinition[]> = {
     { key: 'registrationsChart', name: 'Nuevos registros', fields: { date: 'Fecha', value: 'Registros', users: 'Usuarios' } },
     { key: 'actionsChart', name: 'Interacciones artículos' },
     { key: 'notificationOpensChart', name: 'Aperturas notificaciones', fields: { date: 'Fecha', value: 'Usuarios únicos', opens: 'Aperturas', users: 'Usuarios' } },
-    { key: 'notificationRanking', name: 'Notificaciones por artículo', fields: { title: 'Artículo o notificación', opens: 'Aperturas', users: 'Usuarios', detailId: 'ID artículo', notificationId: 'ID notificación' } },
+    { key: 'notificationRanking', name: 'Notificaciones por artículo', fields: { title: 'Artículo o notificación', opens: 'Aperturas', users: 'Usuarios' } },
   ],
   usuarios: [
     { key: 'dailyRegistrations', name: 'Nuevos usuarios', fields: { date: 'Fecha', value: 'Registros', users: 'Usuarios' } },
@@ -64,7 +64,7 @@ const SHEETS_BY_PAGE: Record<string, SheetDefinition[]> = {
     { key: 'activityMap', name: 'Mapa de actividad', fields: { name: 'Contenido', type: 'Tipo', value: 'Movimientos' } },
     { key: 'dailyNotificationOpens', name: 'Aperturas notificaciones', fields: { date: 'Fecha', value: 'Usuarios únicos', opens: 'Aperturas', users: 'Usuarios' } },
     { key: 'notificationUsers', name: 'Usuarios notificaciones', fields: { phone: 'Teléfono', code: 'Banca', opens: 'Aperturas' } },
-    { key: 'notificationRanking', name: 'Notificaciones por artículo', fields: { name: 'Artículo o notificación', opens: 'Aperturas', users: 'Usuarios', detailId: 'ID artículo', notificationId: 'ID notificación' } },
+    { key: 'notificationRanking', name: 'Notificaciones por artículo', fields: { name: 'Artículo o notificación', opens: 'Aperturas', users: 'Usuarios' } },
   ],
   articulos: [
     { key: 'viewRanking', name: 'Artículos más vistos', fields: { title: 'Artículo', views: 'Visualizaciones', users: 'Usuarios' } },
@@ -77,6 +77,19 @@ const SHEETS_BY_PAGE: Record<string, SheetDefinition[]> = {
     { key: 'interactionRanking', name: 'Interacciones sección', fields: { name: 'Sección', interactions: 'Interacciones', users: 'Usuarios' } },
     { key: 'dailyComparison', name: 'Interacciones vs visitas', fields: { date: 'Fecha', views: 'Visitas', interactions: 'Interacciones' } },
     { key: 'traffic', name: 'Tráfico en secciones', fields: { route: 'Ruta', views: 'Visitas' } },
+  ],
+  notificaciones: [
+    { key: 'notificationRanking', name: 'Notificaciones', fields: { title: 'Notificación', section: 'Sección', category: 'Categoría', uniqueUsers: 'Usuarios únicos', opens: 'Aperturas', ios: 'iOS', android: 'Android', reopenRate: '% reaperturas', firstDayShare: '% primer día', firstOpen: 'Primera apertura', lastOpen: 'Última apertura', users: 'Usuarios' } },
+    { key: 'userRanking', name: 'Usuarios', fields: { phone: 'Teléfono', code: 'Banca', readerType: 'Tipo de lector', platform: 'Plataforma', opens: 'Aperturas', notifications: 'Notificaciones distintas', lastOpen: 'Última apertura' } },
+    { key: 'dailyOpens', name: 'Aperturas por día', fields: { date: 'Fecha', opens: 'Aperturas', uniqueUsers: 'Usuarios únicos', users: 'Usuarios' } },
+    { key: 'hourly', name: 'Por hora', fields: { label: 'Hora', opens: 'Aperturas' } },
+    { key: 'weekdays', name: 'Por día de la semana', fields: { name: 'Día', opens: 'Aperturas' } },
+    { key: 'platforms', name: 'Plataforma', fields: { name: 'Plataforma', opens: 'Aperturas', uniqueUsers: 'Usuarios únicos' } },
+    { key: 'readerTypes', name: 'Tipo de lector', fields: { name: 'Tipo de lector', opens: 'Aperturas', uniqueUsers: 'Usuarios únicos' } },
+    { key: 'banks', name: 'Banca', fields: { name: 'Banca', opens: 'Aperturas', uniqueUsers: 'Usuarios únicos', users: 'Usuarios' } },
+    { key: 'sections', name: 'Sección', fields: { name: 'Sección', opens: 'Aperturas', uniqueUsers: 'Usuarios únicos' } },
+    { key: 'categories', name: 'Categoría', fields: { name: 'Categoría', opens: 'Aperturas', uniqueUsers: 'Usuarios únicos' } },
+    { key: 'appVersions', name: 'Versión de app', fields: { name: 'Versión', opens: 'Aperturas', uniqueUsers: 'Usuarios únicos' } },
   ],
 };
 
